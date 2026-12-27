@@ -12,27 +12,22 @@
             <div>
             
               <div class="mt-2" style="margin-top: 10px; ">
-                <input placeholder="Enter your phone number or email" type="email" class="form-input" />
+                <input v-model="email" placeholder="Enter your email" type="email" class="form-input" required />
               </div>
             </div>  
-            <div style="margin-bottom: 20px;">
-              <!-- <div class="flex items-center justify-between">
-                <label class="text-base font-medium text-gray-900">Password</label>
-                <br/>
-               
-
-             
+            <div style="margin-bottom: 14px;">
+              <div class="mt-2" style="margin-top: 10px;">
+                <input v-model="password" placeholder="Enter your password" type="password" class="form-input" required />
               </div>
-              <div class="mt-2">
-                <input placeholder="Enter Your Password" type="password" class="form-input" />
-              </div> -->
-              <!-- <a class="text-sm font-semibold text-black hover:underline" href="#" >Forgot password?</a> -->
-
+              <p v-if="errorMsg" style="color: #ff5c5c; font-size: 12px; margin: 8px 0 0; text-align: left;">{{ errorMsg }}</p>
             </div>
             <div style="margin-top: 10px;">
-              <!-- <button class="form-button" type="button" style="background-color: white; color: black; margin-bottom: 10px; margin-top: 10px; align-content:;">Get started</button> -->
-              <button @click="redirectToMain" class="form-button" type="button" style="background-color: #1a1a1a; color: white; border-radius: 10px; margin-bottom: 10px; margin-top: 0px; font-family: 'Uber Move'; ">Continue</button>
-
+              <button type="submit" class="form-button" :disabled="loading" style="background-color: #1a1a1a; color: white; border-radius: 10px; margin-bottom: 10px; margin-top: 0px; font-family: 'Uber Move'; ">
+                {{ loading ? 'Signing in...' : 'Continue' }}
+              </button>
+              <button @click="fillDemo" class="form-button" type="button" style="background-color: transparent; color: #06C167; border: 1px solid #06C167; border-radius: 10px; height: 2.2rem; padding: 0; font-size: 12px; font-family: 'Uber Move';">
+                Use demo account
+              </button>
             </div>
 
             <div class="divider">or</div>
@@ -41,7 +36,7 @@
         </form>
         <div class="signin">
         <div class="sign-google">
-  <button  @click="redirectToMain" class="form-button-google" type="button" style="background-color: white; color: black;border-radius: 10px; ">
+  <button @click="oauthLogin('google')" class="form-button-google" type="button" style="background-color: white; color: black;border-radius: 10px; ">
     <svg width="18" height="18" viewBox="0 0 256 262" xmlns="http://www.w3.org/2000/svg" class="cw cx" preserveAspectRatio="xMidYMid">
       <path d="M255.9 133.5c0-10.8-.9-18.6-2.8-26.7H130.6v48.4h71.9a63.8 63.8 0 01-26.7 42.4l-.2 1.6 38.7 30 2.7.3c24.7-22.8 38.9-56.3 38.9-96" fill="#4285F4"></path>
       <path d="M130.6 261.1c35.2 0 64.8-11.6 86.4-31.6l-41.2-32c-11 7.8-25.8 13.1-45.2 13.1a78.6 78.6 0 01-74.3-54.2l-1.5.1-40.3 31.2-.6 1.5C35.4 231.8 79.5 261 130.6 261" fill="#34A853"></path>
@@ -52,7 +47,7 @@
 </div>
 
 
-<div  @click="redirectToMain" class="sign-apple" style="margin-top: 10px;margin-bottom: 22px;">
+<div @click="oauthLogin('apple')" class="sign-apple" style="margin-top: 10px;margin-bottom: 22px;">
   <button class="form-button-google" type="button" style="background-color: white; color: black; border-radius: 10px; ">
     <svg width="22" height="22" viewBox="0 0 22 22" fill="#000000" xmlns="http://www.w3.org/2000/svg" class="cw cx">
       <g transform="matrix( 1 0 0 1 3 1 )">
@@ -79,13 +74,54 @@
   </section>
 </template>
 <script setup>
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-// import Navbar from './components/navbar.vue'; // Check the path and file extension
-import Navbar from './Navbar.vue'
-const router = useRouter();
+import Navbar from './Navbar.vue';
+import { api } from '@/services/api';
+import { setSession } from '@/stores/appState';
 
-const redirectToMain = () => {
-  router.push('/main'); // Redirect to '/main' route
+const router = useRouter();
+const email = ref('');
+const password = ref('');
+const errorMsg = ref('');
+const loading = ref(false);
+
+const fillDemo = () => {
+  email.value = 'demo@ubereats.com';
+  password.value = 'Demo@1234';
+  errorMsg.value = '';
+};
+
+const redirectToMain = async () => {
+  errorMsg.value = '';
+  if (!email.value.trim() || !password.value) {
+    errorMsg.value = 'Please enter both email and password.';
+    return;
+  }
+  loading.value = true;
+  try {
+    const res = await api.login({ email: email.value.trim(), password: password.value });
+    setSession(res);
+    router.push('/main');
+  } catch (err) {
+    errorMsg.value = err.message || 'Invalid email or password.';
+  } finally {
+    loading.value = false;
+  }
+};
+
+const oauthLogin = async (provider) => {
+  errorMsg.value = '';
+  loading.value = true;
+  try {
+    const res = await api.oauthDemo({ provider });
+    setSession(res);
+    router.push('/main');
+  } catch (err) {
+    errorMsg.value = err.message || 'Sign-in failed.';
+  } finally {
+    loading.value = false;
+  }
 };
 </script>
 

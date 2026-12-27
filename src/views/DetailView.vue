@@ -2,8 +2,8 @@
   <div class="restaurant-detail">
     <div class="poster">
       <img
-        src="https://tb-static.uber.com/prod/image-proc/processed_images/4c7252776091efae1198aef7d3922e89/c9252e6c6cd289c588c3381bc77b1dfc.jpeg"
-        alt="Chick-fil-A food" style="border-radius: 20px" />
+        :src="restaurant.heroImage || 'https://tb-static.uber.com/prod/image-proc/processed_images/4c7252776091efae1198aef7d3922e89/c9252e6c6cd289c588c3381bc77b1dfc.jpeg'"
+        :alt="restaurant.name" style="border-radius: 20px" />
       <div class="poster-actions">
         <button class="favorite" @click="toggleFavorite">
           <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -654,6 +654,7 @@ import Offers from './DetailView/Offers.vue'
 import Dips from './DetailView/Dips.vue'
 import Desserts from './DetailView/Desserts.vue'
 import Footer from './Footer.vue'
+import { api } from '@/services/api'
 export default {
   components: {
     Sidebarbody, StuffToOrder, BreakfastOrder, Spiceitup, Entrees, Sides, Beverages, Salads, Treats, Offers, Dips, Desserts, Footer
@@ -776,7 +777,51 @@ export default {
       };
     },
   },
+  mounted() {
+    this.loadRestaurantFromBackend();
+  },
+  watch: {
+    '$route.query.id'() {
+      this.loadRestaurantFromBackend();
+    },
+  },
   methods: {
+    async loadRestaurantFromBackend() {
+      const id = this.$route.query.id;
+      if (!id) return;
+      try {
+        const data = await api.getRestaurant(id);
+        if (!data) return;
+        this.restaurant = {
+          name: data.name,
+          address: data.address,
+          fullAddress: `${data.address}, ${data.area}`,
+          OpeningTime: data.hours,
+          rating: data.rating,
+          ratingCount: data.rating_count,
+          categories: data.cuisine_tags || [],
+          deliveryUnavailable: !data.supports_delivery,
+          description: data.description,
+          heroImage: data.hero_image || data.cover_image,
+        };
+        this.isFavorite = Boolean(data.is_favorite);
+        const featured = (data.featured_items || []).length
+          ? data.featured_items
+          : (data.menu_categories || []).flatMap((c) => c.items || []).slice(0, 6);
+        if (featured.length) {
+          this.items = featured.map((it, idx) => ({
+            id: it.id,
+            name: it.name,
+            price: it.price,
+            image: it.image,
+            rank: it.badge || (idx < 3 ? `＃ ${idx + 1} most liked` : undefined),
+            quantity: 0,
+          }));
+        }
+      } catch {
+        // Keep default display if backend is offline
+      }
+    },
     setActiveToggle(toggle) {
       this.activeToggle = toggle;
     },

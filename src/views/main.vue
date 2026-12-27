@@ -50,19 +50,24 @@ import Footer from './Footer.vue'
 import offers from './offers.vue'
 import gallery from './gallery.vue'
 import greenDelivery from './greenDelivery.vue'
+let hasShownMainLoader = false;
+
 export default defineComponent({
   components: {
     Navbar,MenuBar,ImageSlider,MainContent, Card,UberOne,Collections, Footer, offers, gallery, greenDelivery
   },
   data() {
     return {
-      showLoader: true,
+      showLoader: !hasShownMainLoader,
     };
   },
   mounted() {
-    setTimeout(() => {
-      this.showLoader = false;
-    }, 2000);
+    if (!hasShownMainLoader) {
+      setTimeout(() => {
+        this.showLoader = false;
+        hasShownMainLoader = true;
+      }, 2000);
+    }
   },
 });
 

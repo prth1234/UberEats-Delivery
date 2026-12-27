@@ -13,9 +13,7 @@
 
 ## Overview
 
-**UberEats-Delivery** is a front-end food delivery web application built with **Vue 3**, **Vite**, **Vue Router**, and **PrimeVue**. It models the core browsing and ordering flows of a modern delivery platform: restaurant discovery, curated collections, promotional offers, detailed menu views, Google Maps integration, and dedicated Green Delivery and Uber One views.
-
-> **Note:** An earlier version of this README referenced React (`npm start` / `src/App.js`). The codebase is implemented with **Vue 3** and **Vite** (`npm run dev` / `src/main.js`).
+**UberEats-Delivery** is a front-end food delivery web application modeling the core browsing and ordering flows of a modern delivery platform: restaurant discovery, curated collections, promotional offers, detailed menu views, Google Maps integration, and dedicated Green Delivery and Uber One views.
 
 ---
 

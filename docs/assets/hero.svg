@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-labelledby="ue-hero-title ue-hero-desc">
   <title id="ue-hero-title">UberEats Delivery</title>
-  <desc id="ue-hero-desc">Vue 3 food delivery storefront with restaurant discovery, interactive menus, and green delivery flows.</desc>
+  <desc id="ue-hero-desc">Food delivery storefront with restaurant discovery, interactive menus, and green delivery flows.</desc>
   <defs>
     <path id="ue-hero-track" d="M 0 132 L 620 132" fill="none"/>
   </defs>
@@ -113,15 +113,15 @@
   <g class="ue-hero-root" transform="translate(24, 28)">
     <circle class="ue-ring motion-only" cx="6" cy="10" r="4.5" />
     <circle class="ue-hero-pulse" cx="6" cy="10" r="4.5" />
-    <text class="ue-hero-eyebrow" x="20" y="15">VUE 3 / VITE / VUE ROUTER / PRIMEVUE</text>
+    <text class="ue-hero-eyebrow" x="20" y="15">FOOD DELIVERY STOREFRONT / MENUS &amp; ROUTING</text>
 
     <text class="ue-hero-display" x="0" y="74">
       UberEats <tspan class="ue-hero-accent">Delivery</tspan>
     </text>
 
     <text class="ue-hero-sub ue-tag-1" x="0" y="112">Food delivery storefront with restaurant discovery, interactive menus, map routing, and green delivery flows.</text>
-    <text class="ue-hero-sub ue-tag-2" x="0" y="112">Curated collections, promotional offers, and detailed menu views powered by ProductService.</text>
-    <text class="ue-hero-sub ue-tag-3" x="0" y="112">Dedicated Green Delivery (/green), Uber One membership views, and @fawmi/vue-google-maps.</text>
+    <text class="ue-hero-sub ue-tag-2" x="0" y="112">Curated collections, promotional offers, and detailed menu views across restaurants.</text>
+    <text class="ue-hero-sub ue-tag-3" x="0" y="112">Dedicated Green Delivery (/green), Uber One membership views, and interactive Google Maps.</text>
 
     <line class="ue-hero-line" x1="0" y1="132" x2="620" y2="132" />
     <circle r="3.5" fill="#06C167" class="motion-only">
@@ -129,20 +129,20 @@
     </circle>
 
     <g transform="translate(0, 156)">
-      <rect class="ue-hero-pill ue-pill-1" x="0" y="0" width="96" height="32" rx="16" />
-      <text class="ue-hero-pill-text ue-ptxt-1" x="48" y="21" text-anchor="middle">Vue 3.4</text>
+      <rect class="ue-hero-pill ue-pill-1" x="0" y="0" width="104" height="32" rx="16" />
+      <text class="ue-hero-pill-text ue-ptxt-1" x="52" y="21" text-anchor="middle">Storefront</text>
 
-      <rect class="ue-hero-pill ue-pill-2" x="108" y="0" width="92" height="32" rx="16" />
-      <text class="ue-hero-pill-text ue-ptxt-2" x="154" y="21" text-anchor="middle">Vite 5</text>
+      <rect class="ue-hero-pill ue-pill-2" x="116" y="0" width="126" height="32" rx="16" />
+      <text class="ue-hero-pill-text ue-ptxt-2" x="179" y="21" text-anchor="middle">Menu &amp; Offers</text>
 
-      <rect class="ue-hero-pill ue-pill-3" x="212" y="0" width="114" height="32" rx="16" />
-      <text class="ue-hero-pill-text ue-ptxt-3" x="269" y="21" text-anchor="middle">PrimeVue 3</text>
+      <rect class="ue-hero-pill ue-pill-3" x="254" y="0" width="132" height="32" rx="16" />
+      <text class="ue-hero-pill-text ue-ptxt-3" x="320" y="21" text-anchor="middle">Green Delivery</text>
 
-      <rect class="ue-hero-pill ue-pill-4" x="338" y="0" width="134" height="32" rx="16" />
-      <text class="ue-hero-pill-text ue-ptxt-4" x="405" y="21" text-anchor="middle">Google Maps</text>
+      <rect class="ue-hero-pill ue-pill-4" x="398" y="0" width="124" height="32" rx="16" />
+      <text class="ue-hero-pill-text ue-ptxt-4" x="460" y="21" text-anchor="middle">Google Maps</text>
 
-      <rect class="ue-hero-pill ue-pill-5" x="484" y="0" width="116" height="32" rx="16" />
-      <text class="ue-hero-pill-text ue-ptxt-5" x="542" y="21" text-anchor="middle">Uber Move</text>
+      <rect class="ue-hero-pill ue-pill-5" x="534" y="0" width="104" height="32" rx="16" />
+      <text class="ue-hero-pill-text ue-ptxt-5" x="586" y="21" text-anchor="middle">Uber One</text>
     </g>
   </g>
 </svg>

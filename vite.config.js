@@ -3,19 +3,21 @@ import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   plugins: [vue()],
-  optimizeDeps: {
-    include: ["@fawmi/vue-google-maps", "fast-deep-equal"],
-  },
   resolve: {
     alias: {
       '@': '/src',
     },
   },
   optimizeDeps: {
-    include: [
-      "@fawmi/vue-google-maps",
-      "fast-deep-equal",
-    ],
-  }
-  
+    include: ['@fawmi/vue-google-maps', 'fast-deep-equal'],
+  },
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
+    },
+  },
 });

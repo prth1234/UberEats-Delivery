@@ -9,7 +9,7 @@
         class="card"
       >
         <div class="image_container">
-          <img :src="item.imageUrl" alt="Card Image" />
+          <img :src="item.imageUrl" alt="Card Image" @error="onImgError" />
         </div>
         <div class="title"></div>
         <div class="action">
@@ -30,7 +30,7 @@
         class="card"
       >
         <div class="image_container">
-          <img :src="item.imageUrl" alt="Card Image" />
+          <img :src="item.imageUrl" alt="Card Image" @error="onImgError" />
         </div>
         <div class="title"></div>
         <div class="action">
@@ -51,7 +51,7 @@
         class="card"
       >
         <div class="image_container">
-          <img :src="item.imageUrl" alt="Card Image" />
+          <img :src="item.imageUrl" alt="Card Image" @error="onImgError" />
         </div>
         <div class="title"></div>
         <div class="action">
@@ -66,107 +66,55 @@
 </template>
 
 <script>
+import { api } from '@/services/api';
+
+const FALLBACK_IMG = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80';
+
 export default {
   name: 'Card',
   data() {
     return {
       bestOverallRating: [
-        {
-          id: 1,
-          imageUrl: 'https://tb-static.uber.com/prod/image-proc/processed_images/7ab1e30c2b1251dfed70a083a74a8da9/783282f6131ef2258e5bcd87c46aa87e.jpeg',
-          title: 'Little Caesers',
-          price: '$6.99',
-        },
-        {
-          id: 2,
-          imageUrl: 'https://d1fd34dzzl09j.cloudfront.net/2023/07/Catering%20Lifestyle%20Image%20-%20Chick-fil-A%C2%AE%20Nuggets%20Tray%202%201_master-2.jpg',
-          title: 'Chick Fill A',
-          price: '$4.98',
-        },
-        {
-          id: 3,
-          imageUrl: 'https://b.zmtcdn.com/data/pictures/chains/5/61555/08c9ca1fa6ab9ac6aeafe2f4dcda1600_featured_v2.jpg',
-          title: 'Burger King',
-          price: '$3.93',
-        },
-        {
-          id: 4,
-          imageUrl: 'https://tb-static.uber.com/prod/image-proc/processed_images/93b92a84c894b74e38d2015b012c761f/e00617ce8176680d1c4c1a6fb65963e2.png',
-          title: 'Los Gatos Wines',
-          price: '$19.99',
-        },
-        {
-          id: 5,
-          imageUrl: 'https://media-cdn.tripadvisor.com/media/photo-s/1c/2f/33/2d/healthy-bowl-frische.jpg',
-          title: 'Stay-Home Date',
-          price: '10 mins',
-        },
+        { id: 1, imageUrl: 'https://tb-static.uber.com/prod/image-proc/processed_images/7ab1e30c2b1251dfed70a083a74a8da9/783282f6131ef2258e5bcd87c46aa87e.jpeg', title: 'Little Caesers', price: '$6.99' },
+        { id: 2, imageUrl: 'https://d1fd34dzzl09j.cloudfront.net/2023/07/Catering%20Lifestyle%20Image%20-%20Chick-fil-A%C2%AE%20Nuggets%20Tray%202%201_master-2.jpg', title: 'Chick Fill A', price: '$4.98' },
+        { id: 3, imageUrl: 'https://b.zmtcdn.com/data/pictures/chains/5/61555/08c9ca1fa6ab9ac6aeafe2f4dcda1600_featured_v2.jpg', title: 'Burger King', price: '$3.93' },
+        { id: 4, imageUrl: 'https://tb-static.uber.com/prod/image-proc/processed_images/93b92a84c894b74e38d2015b012c761f/e00617ce8176680d1c4c1a6fb65963e2.png', title: 'Los Gatos Wines', price: '$19.99' },
+        { id: 5, imageUrl: 'https://media-cdn.tripadvisor.com/media/photo-s/1c/2f/33/2d/healthy-bowl-frische.jpg', title: 'Stay-Home Date', price: '10 mins' },
       ],
       cheatDay: [
-        {
-          id: 6,
-          imageUrl: 'https://restaurantindia.s3.ap-south-1.amazonaws.com/s3fs-public/2023-10/wendy%27s.jpg',
-          title: "Wendy's (990)",
-          price: '$3.99',
-        },
-        {
-          id: 7,
-          imageUrl: 'https://img.cdn4dd.com/cdn-cgi/image/fit=cover,width=600,height=400,format=auto,quality=80/https://doordash-static.s3.amazonaws.com/media/store/header/897098eb-1615-4ae2-a3b5-1d66599b49b8.png',
-          title: 'The meltdown',
-          price: '$2.98',
-        },
-        {
-          id: 8,
-          imageUrl: 'https://www.mishry.com/wp-content/uploads/2019/06/packaged-food-brands.png',
-          title: 'Zomato',
-          price: '15 mins',
-        },
-        {
-          id: 9,
-          imageUrl: 'https://static.startuptalky.com/2022/05/food-chains--2-.jpg',
-          title: 'Pizza Hut',
-          price: '$10.99',
-        },
-        {
-          id: 10,
-          imageUrl: 'https://media.timeout.com/images/105757031/image.jpg',
-          title: 'Subway',
-          price: '$6.49',
-        },
+        { id: 6, imageUrl: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=800&q=80', title: "Wendy's (990)", price: '$3.99' },
+        { id: 7, imageUrl: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80', title: 'The meltdown', price: '$2.98' },
+        { id: 8, imageUrl: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80', title: 'Pizza Hut', price: '$10.99' },
+        { id: 9, imageUrl: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?w=800&q=80', title: 'Subway', price: '$6.49' },
       ],
       frozenDesserts: [
-        {
-          id: 11,
-          imageUrl: 'https://www.havmor.com/sites/default/files/2023-12/havmor-cookies.jpg',
-          title: 'Havemor',
-          price: '$0.99',
-        },
-        {
-          id: 12,
-          imageUrl: 'https://pbs.twimg.com/media/F8zSIMuaUAATA8v?format=jpg&name=4096x4096',
-          title: 'Baskin Robins',
-          price: '$3.98',
-        },
-        {
-          id: 13,
-          imageUrl: 'https://polarbear.co.in/wp-content/uploads/2022/01/banner-1-4.jpg',
-          title: 'Polar Bear',
-          price: '$3.93',
-        },
-        {
-          id: 14,
-          imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMWGjTEVr7hXaIIndnyJg6ucKbVoGJCo-2Jv3jd_o3fg&s',
-          title: "Eddy's",
-          price: '$19.99',
-        },
-        {
-          id: 15,
-          imageUrl: 'https://assets.epicurious.com/photos/5dd311e03b6bcb0008814284/16:9/w_2560%2Cc_limit/PieDough_111519_13269.jpg',
-          title: 'Pie World',
-          price: '$9.99',
-        },
+        { id: 10, imageUrl: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80', title: 'Baskin Robins', price: '$3.98' },
+        { id: 11, imageUrl: 'https://images.unsplash.com/photo-1488900128323-21503983a07e?w=800&q=80', title: 'Polar Bear', price: '$3.93' },
+        { id: 12, imageUrl: 'https://images.unsplash.com/photo-1535920527002-b35e96722eb9?w=800&q=80', title: 'Pie World', price: '$9.99' },
       ],
     };
+  },
+  async mounted() {
+    try {
+      const rests = await api.getRestaurants();
+      if (!Array.isArray(rests) || rests.length === 0) return;
+      const mapCard = (r) => ({
+        id: r.id,
+        imageUrl: r.cover_image,
+        title: r.name,
+        price: r.delivery_fee === 0 ? `${r.eta_min} mins` : `$${r.starting_price.toFixed(2)}`,
+      });
+      this.bestOverallRating = rests.filter((r) => r.section === 'Best Overall Rating').map(mapCard);
+      this.cheatDay = rests.filter((r) => r.section === 'Cheat day').map(mapCard);
+      this.frozenDesserts = rests.filter((r) => r.section === 'Frozen desserts').map(mapCard);
+    } catch {
+      // Keep fallback data if backend is offline
+    }
+  },
+  methods: {
+    onImgError(e) {
+      e.target.src = FALLBACK_IMG;
+    },
   },
 };
 </script>
